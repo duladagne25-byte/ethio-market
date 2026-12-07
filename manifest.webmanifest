@@ -1,0 +1,16 @@
+{
+  "name": "ETHIO MARKET",
+  "short_name": "ETHIO MARKET",
+  "description": "All-in-One Marketplace & Service Finder in Ethiopia",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f7b3e",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

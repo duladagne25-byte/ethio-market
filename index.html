@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f7b3e" />
+  <title>ETHIO MARKET | Find Everything. Anywhere in Ethiopia.</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome for clean icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ================= NAVBAR (Slide 2 & 12: Language + Auth) ================= -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">
+        <i class="fa-solid fa-store"></i>
+        <span>ETHIO <strong>MARKET</strong></span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#modules" data-i18n="nav_categories">Categories</a>
+        <a href="#listings" data-i18n="nav_explore">Explore</a>
+        <a href="#workflow" data-i18n="nav_how">How It Works</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Trilingual Switcher: English, Afaan Oromo, Amharic -->
+        <select id="langSwitcher" aria-label="Select Language">
+          <option value="en">🇬🇧 English (EN)</option>
+          <option value="om">🇪🇹 Afaan Oromo (OM)</option>
+          <option value="am">🇪🇹 አማርኛ (AM)</option>
+        </select>
+
+        <button id="openInboxBtn" class="btn btn-outline">
+          <i class="fa-solid fa-comments"></i> <span data-i18n="btn_messages">Messages</span> (<span id="inboxCount">0</span>)
+        </button>
+        <button id="openAuthBtn" class="btn btn-outline" data-i18n="btn_login">Login / Register</button>
+        <button id="openPostBtn" class="btn btn-primary hidden">
+          <i class="fa-solid fa-plus"></i> <span data-i18n="btn_post">Post Listing</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO & SMART SEARCH (Slide 1, 7 & 10) ================= -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge" data-i18n="hero_badge">All-in-One Marketplace & Service Finder</span>
+      <h1 data-i18n="hero_title">Find Everything. Anywhere in Ethiopia.</h1>
+      <p data-i18n="hero_subtitle">
+        Connect directly with trusted sellers, electricians, plumbers, real estate, and job opportunities right from your phone or computer.
+      </p>
+
+      <!-- Search + Location Bar -->
+      <div class="search-box">
+        <div class="input-group">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="Search electrician, phone, house, job..." data-i18n-placeholder="search_placeholder" />
+        </div>
+
+        <div class="input-group">
+          <i class="fa-solid fa-location-dot"></i>
+          <select id="cityFilter">
+            <option value="all" data-i18n="loc_all">All Ethiopia</option>
+            <option value="Addis Ababa">Addis Ababa</option>
+            <option value="Adama">Adama</option>
+            <option value="Haramaya">Haramaya / Harar</option>
+            <option value="Dire Dawa">Dire Dawa</option>
+            <option value="Hawassa">Hawassa</option>
+            <option value="Bahir Dar">Bahir Dar</option>
+          </select>
+        </div>
+
+        <button id="searchBtn" class="btn btn-primary" data-i18n="btn_search">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 8 MAIN SYSTEM MODULES (Slide 8) ================= -->
+  <section id="modules" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="modules_title">Main System Modules</h2>
+        <p data-i18n="modules_sub">Browse across eight integrated marketplace sectors</p>
+      </div>
+
+      <div class="modules-grid" id="modulesGrid">
+        <div class="module-card active" data-category="all">
+          <i class="fa-solid fa-border-all"></i>
+          <h3 data-i18n="mod_all">All Sectors</h3>
+          <span data-i18n="mod_all_desc">View everything</span>
+        </div>
+        <div class="module-card" data-category="products">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <h3 data-i18n="mod_products">Products</h3>
+          <span data-i18n="mod_products_desc">Buy and sell items</span>
+        </div>
+        <div class="module-card" data-category="services">
+          <i class="fa-solid fa-wrench"></i>
+          <h3 data-i18n="mod_services">Services</h3>
+          <span data-i18n="mod_services_desc">Find skilled workers</span>
+        </div>
+        <div class="module-card" data-category="realestate">
+          <i class="fa-solid fa-house"></i>
+          <h3 data-i18n="mod_realestate">Real Estate</h3>
+          <span data-i18n="mod_realestate_desc">Rent & sell houses</span>
+        </div>
+        <div class="module-card" data-category="vehicles">
+          <i class="fa-solid fa-car"></i>
+          <h3 data-i18n="mod_vehicles">Vehicles</h3>
+          <span data-i18n="mod_vehicles_desc">Buy & sell cars</span>
+        </div>
+        <div class="module-card" data-category="jobs">
+          <i class="fa-solid fa-briefcase"></i>
+          <h3 data-i18n="mod_jobs">Jobs</h3>
+          <span data-i18n="mod_jobs_desc">Find job openings</span>
+        </div>
+        <div class="module-card" data-category="businesses">
+          <i class="fa-solid fa-shop"></i>
+          <h3 data-i18n="mod_businesses">Businesses</h3>
+          <span data-i18n="mod_businesses_desc">Locate local shops</span>
+        </div>
+        <div class="module-card" data-category="education">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h3 data-i18n="mod_education">Education</h3>
+          <span data-i18n="mod_education_desc">Books & courses</span>
+        </div>
+        <div class="module-card" data-category="delivery">
+          <i class="fa-solid fa-truck-fast"></i>
+          <h3 data-i18n="mod_delivery">Delivery</h3>
+          <span data-i18n="mod_delivery_desc">Arrange item delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LISTINGS & DIRECT CONTACT (Slide 9 & 10) ================= -->
+  <section id="listings" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="listings_title">Featured Products & Service Providers</h2>
+        <p id="resultsCount">Showing all listings across Ethiopia</p>
+      </div>
+
+      <!-- Dynamic cards injected by app.js & Firestore -->
+      <div class="listings-grid" id="listingsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= USER JOURNEY / WORKFLOW (Slide 12) ================= -->
+  <section id="workflow" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 data-i18n="workflow_title">How ETHIO MARKET Works</h2>
+      </div>
+      <div class="workflow-grid">
+        <div class="step-card"><span>1</span><h4 data-i18n="step1">Open Platform</h4></div>
+        <div class="step-card"><span>2</span><h4 data-i18n="step2">Pick Language</h4></div>
+        <div class="step-card"><span>3</span><h4 data-i18n="step3">Search Need</h4></div>
+        <div class="step-card"><span>4</span><h4 data-i18n="step4">View Listings</h4></div>
+        <div class="step-card"><span>5</span><h4 data-i18n="step5">Connect Directly</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= AUTH MODAL (Slide 9: 3 User Roles) ================= -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close-modal" data-close="authModal">&times;</button>
+      <h3 data-i18n="auth_title">Account Login / Register</h3>
+      <form id="authForm">
+        <label>Full Name (for Registration)</label>
+        <input type="text" id="authName" placeholder="e.g., Dula Dagne" />
+
+        <label>Email</label>
+        <input type="email" id="authEmail" required placeholder="name@example.com" />
+
+        <label>Password</label>
+        <input type="password" id="authPassword" required placeholder="••••••••" />
+
+        <label>Account Role</label>
+        <select id="authRole">
+          <option value="customer">Customer (Search & Contact)</option>
+          <option value="provider">Seller / Service Provider (Create Listings)</option>
+          <option value="admin">Administrator (Manage Platform)</option>
+        </select>
+
+        <div class="modal-btns">
+          <button type="submit" data-action="login" class="btn btn-outline">Login</button>
+          <button type="submit" data-action="register" class="btn btn-primary">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= ADD LISTING MODAL (Seller/Provider) ================= -->
+  <div id="postModal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close-modal" data-close="postModal">&times;</button>
+      <h3 id="postModalTitle">Post New Product or Service</h3>
+      <form id="postForm">
+        <label>Title</label>
+        <input type="text" id="itemTitle" required placeholder="e.g., Licensed Electrician / Samsung A54" />
+
+        <label>Sector / Category</label>
+        <select id="itemCategory" required>
+          <option value="products">Products</option>
+          <option value="services">Services</option>
+          <option value="realestate">Real Estate</option>
+          <option value="vehicles">Vehicles</option>
+          <option value="jobs">Jobs</option>
+          <option value="businesses">Businesses</option>
+          <option value="education">Education</option>
+          <option value="delivery">Delivery</option>
+        </select>
+
+        <label>City / Location</label>
+        <select id="itemCity" required>
+          <option value="Addis Ababa">Addis Ababa</option>
+          <option value="Adama">Adama</option>
+          <option value="Haramaya">Haramaya / Harar</option>
+          <option value="Dire Dawa">Dire Dawa</option>
+          <option value="Hawassa">Hawassa</option>
+          <option value="Bahir Dar">Bahir Dar</option>
+        </select>
+
+        <label>Price or Rate (ETB)</label>
+        <input type="text" id="itemPrice" required placeholder="e.g., 500 ETB / hr or 25,000 ETB" />
+
+        <label>Phone / WhatsApp (+251...)</label>
+        <input type="tel" id="itemPhone" required placeholder="+251911000000" />
+
+        <label>Description</label>
+        <textarea id="itemDesc" rows="3" required placeholder="Describe your service or product..."></textarea>
+
+        <button type="submit" id="postSubmitBtn" class="btn btn-primary full-width">Publish Listing</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= IN-APP CONTACT & MESSAGING MODAL ================= -->
+  <div id="contactModal" class="modal hidden">
+    <div class="modal-box modal-box-wide">
+      <button class="close-modal" data-close="contactModal">&times;</button>
+      <h3 id="contactModalTitle">Contact Provider</h3>
+      <div id="contactSummary" class="contact-summary"></div>
+      <div class="contact-quick-actions">
+        <button type="button" id="copyPhoneBtn" class="btn btn-outline btn-sm">
+          <i class="fa-solid fa-copy"></i> Copy Phone
+        </button>
+        <a id="waWebLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+          <i class="fa-brands fa-whatsapp"></i> Open WhatsApp Web
+        </a>
+      </div>
+
+      <label>In-App Messages</label>
+      <div id="chatThread" class="chat-thread"></div>
+
+      <form id="chatForm">
+        <label for="chatSender">Your Name</label>
+        <input type="text" id="chatSender" required placeholder="e.g., Abebe" />
+
+        <label for="chatMessage">Message</label>
+        <textarea id="chatMessage" rows="2" required placeholder="Write your message inside the web app..."></textarea>
+
+        <button type="submit" class="btn btn-primary full-width">
+          <i class="fa-solid fa-paper-plane"></i> Send Message in Web App
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MESSAGES INBOX MODAL ================= -->
+  <div id="inboxModal" class="modal hidden">
+    <div class="modal-box modal-box-wide">
+      <button class="close-modal" data-close="inboxModal">&times;</button>
+      <h3 id="inboxModalTitle">Web App Messages</h3>
+      <div id="inboxList" class="inbox-list"></div>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>ETHIO MARKET</strong> — Find Everything. Anywhere in Ethiopia.</p>
+      <small>Presented by Dula Dagne Goshu | HTML5 • CSS3 • JavaScript • Firebase</small>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
